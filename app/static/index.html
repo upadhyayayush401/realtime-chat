@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Realtime Chat</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+  <!-- Login / register -->
+  <main id="auth-view" class="auth">
+    <form id="auth-form" class="card">
+      <h1>Realtime Chat</h1>
+      <p class="muted" id="auth-sub">Sign in to join a room</p>
+      <label>Username
+        <input id="username" autocomplete="username" required minlength="3" maxlength="30">
+      </label>
+      <label>Password
+        <input id="password" type="password" autocomplete="current-password" required minlength="8" maxlength="72">
+      </label>
+      <p id="auth-error" class="error" role="alert"></p>
+      <button type="submit" id="auth-submit">Sign in</button>
+      <button type="button" id="auth-toggle" class="link">No account? Register</button>
+    </form>
+  </main>
+
+  <!-- Chat -->
+  <div id="chat-view" class="chat hidden">
+    <aside class="sidebar">
+      <div class="side-head">
+        <strong id="me"></strong>
+        <button id="logout" class="link">Log out</button>
+      </div>
+      <h2>Rooms</h2>
+      <ul id="room-list"></ul>
+      <form id="room-form" class="room-form">
+        <input id="room-name" placeholder="New room name" minlength="2" maxlength="50" required>
+        <button type="submit">Add</button>
+      </form>
+      <p id="room-error" class="error"></p>
+    </aside>
+
+    <section class="main">
+      <header class="main-head">
+        <h2 id="room-title">Pick a room</h2>
+        <span id="conn" class="badge">offline</span>
+      </header>
+      <div class="body">
+        <div class="messages-wrap">
+          <div id="messages" class="messages">
+            <button id="load-older" class="link hidden">Load older messages</button>
+            <ul id="message-list"></ul>
+          </div>
+          <p id="send-error" class="error"></p>
+          <form id="send-form" class="send">
+            <input id="text" placeholder="Type a message" maxlength="2000" autocomplete="off" disabled>
+            <button type="submit" id="send-btn" disabled>Send</button>
+          </form>
+        </div>
+        <aside class="online">
+          <h3>Online</h3>
+          <ul id="online-list"></ul>
+        </aside>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
